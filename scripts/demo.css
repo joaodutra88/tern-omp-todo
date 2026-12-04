@@ -1,4 +1,5 @@
-/* Stand-ins for omp's own look in the demo: its composer box, and its pill that shows only the ring and the count. */
+/* Stand-ins for omp's own look in the demo: its composer box, and its pill without the task text.
+   omp hides that text in panes about this narrow (the .sf-tray-n640 class), and the stand-in session has no tray to get the class. */
 [data-role='demo.composer'] {
 	margin: 2px 16px 14px;
 	padding: 12px 16px;

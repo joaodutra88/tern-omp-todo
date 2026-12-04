@@ -28,7 +28,7 @@ Click the pill to open the whole list, docked in the same place. Click it again 
 
 ![The whole list, open](assets/open.png)
 
-When every task is done, the docked list hides until omp clears the todo.
+When every task is done, List and Card hide the docked list until omp clears the todo. Trail keeps the bar, all green.
 
 ## Use
 
@@ -43,11 +43,12 @@ Both choices are saved and apply to every omp session. Another open window picks
 
 - It is CSS only. It restyles the `checklist` that omp already sends (`role="omp.hud.todo"`), and doesn't touch omp or its `todo` tool.
 - Tern documents the `.sf-ck-*` classes it targets as "inner, may change". If a Tern update renames them, the selectors stop matching and you get omp's pill back. Nothing breaks.
+- List and Card take the tasks around the current one from the current phase only. At the start or end of a phase they show fewer tasks.
 - The web client runs no window entry, so it keeps omp's pill.
 
 ## Screenshots
 
-`python scripts/demo.py` writes `assets/demo.gif` and the PNGs above. It records a headless Tern styled by the files in `css/`, so run it again after a CSS change. It needs `tern` and `ffmpeg` on `PATH`.
+`python scripts/demo.py` writes `assets/demo.gif` and the PNGs above. It records a headless Tern that runs a stand-in omp session (`scripts/demo_fixture.py`) and loads the files in `css/`, so run it again after a CSS change. It needs `tern` and `ffmpeg` on `PATH`.
 
 ## License
 

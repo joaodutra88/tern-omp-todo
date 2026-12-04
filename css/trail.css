@@ -1,0 +1,104 @@
+/* Trail: a bar with one segment per task (a wider gap between phases); the pill becomes the current-task line. */
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill {
+	order: -1;
+	flex: 1 0 100%;
+	max-width: none;
+	height: 28px;
+	margin: 0;
+	padding: 0 8px;
+	gap: 10px;
+	justify-content: flex-start;
+	border-radius: 8px;
+	background: none;
+	color: var(--t1);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill:hover {
+	background: var(--l1);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'].open > .sf-ck-pill {
+	background: var(--l1);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill .sf-ring {
+	display: none;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1.5px var(--t4);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:has(.st-active) > .sf-ck-pill::before {
+	background: var(--accent);
+	box-shadow: 0 0 0 3px rgb(from var(--accent) r g b / 22%);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill .t {
+	display: block !important;
+	flex: 1 1 auto;
+	min-width: 0;
+	font: 550 13px/1.3 var(--sans);
+	color: var(--t1);
+	text-align: left;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill .n {
+	color: var(--t3);
+}
+
+/* closed: the list becomes the bar */
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop {
+	display: flex !important;
+	align-items: center;
+	gap: 3px;
+	box-sizing: border-box;
+	height: 4px;
+	margin-top: 6px;
+	padding: 0 8px;
+	overflow: visible;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop :is(.sf-checklist, .sf-ck-phase, .sf-ck-items) {
+	display: contents !important;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-ph {
+	display: block;
+	flex: 0 0 6px;
+	height: 4px;
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-phase:first-child > .sf-ck-ph,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-ph > *,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item > * {
+	display: none;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item {
+	display: block;
+	flex: 1 1 0;
+	min-width: 3px;
+	min-height: 0;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--l3);
+	transition: background-color 400ms var(--out);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-done {
+	background: rgb(from var(--omp-success, var(--ok)) r g b / 72%);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-active {
+	background: var(--accent);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-blocked {
+	background: var(--warn);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-dropped {
+	background: var(--l2);
+}
+
+/* open: the whole list in a panel above the current-task line */
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'].open > .sf-ck-pop {
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--l1);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), inset 0 0 0 1px var(--l2);
+}

@@ -1,0 +1,44 @@
+/* Card: a panel with the phase name; closed, it shows the current and the next task. */
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop {
+	margin: 0;
+	padding: 8px 12px 8px;
+	border-radius: 12px;
+	background: var(--l1);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), inset 0 0 0 1px var(--l2), 0 6px 16px -10px rgb(0 0 0 / 60%);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop .sf-ck-ph {
+	height: 22px;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop .sf-ck-ph .t {
+	font: 600 12px/1 var(--sans);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--t3);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop {
+	max-height: none;
+	overflow: visible;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-note {
+	display: none;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-t {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item {
+	display: none;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-active,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-active + .sf-ck-item,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-items:not(:has(> .st-active)) > .sf-ck-item:nth-child(-n+2 of .st-pending) {
+	display: flex;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop:has(.st-active) .sf-ck-phase:not(:has(.st-active)),
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop:not(:has(.st-active)) .sf-ck-phase:not(:nth-child(1 of .sf-ck-phase:not(.done))) {
+	display: none !important;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill .t {
+	display: none !important;
+}

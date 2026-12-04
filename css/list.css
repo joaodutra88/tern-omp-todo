@@ -1,0 +1,46 @@
+/* List: plain text on a rail; closed, it shows the last done, the current and the next task. */
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop {
+	margin-left: 6px;
+	border-radius: 0;
+	padding: 0 0 0 14px;
+	box-shadow: inset 2px 0 0 var(--l2);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop .sf-ck-ph .t {
+	font: 600 12px/1 var(--sans);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--t3);
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop {
+	max-height: none;
+	overflow: visible;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-ph,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-note {
+	display: none;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-items {
+	padding-left: 0;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-t {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item {
+	display: none;
+	min-height: 22px;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-active,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-active + .sf-ck-item,
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-item.st-done:has(+ .st-active),
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop .sf-ck-items:not(:has(> .st-active)) > .sf-ck-item:nth-child(-n+3 of .st-pending) {
+	display: flex;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop:has(.st-active) .sf-ck-phase:not(:has(.st-active)),
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo']:not(.open) > .sf-ck-pop:not(:has(.st-active)) .sf-ck-phase:not(:nth-child(1 of .sf-ck-phase:not(.done))) {
+	display: none !important;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill .t {
+	display: none !important;
+}

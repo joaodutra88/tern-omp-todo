@@ -1,0 +1,31 @@
+/* The list docks in omp's activity row, so it pushes the conversation up instead of floating over it. */
+[data-role='omp.hud.activity']:has(> [data-role='omp.hud.todo']) {
+	flex-wrap: wrap;
+	row-gap: 6px;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] {
+	display: contents;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pill {
+	margin-left: auto;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop.sf-hidden {
+	display: block !important;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop {
+	position: static;
+	order: -2;
+	flex: 1 0 100%;
+	width: auto;
+	max-height: 320px;
+	overflow-y: auto;
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	backdrop-filter: none;
+	animation: none;
+	z-index: auto;
+}
+[data-role='omp.hud.activity'] > [data-role='omp.hud.todo'] > .sf-ck-pop:not(:has(.st-active, .st-pending, .st-blocked)) {
+	display: none !important;
+}

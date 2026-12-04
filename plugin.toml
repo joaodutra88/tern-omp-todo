@@ -1,0 +1,7 @@
+schema = 1
+id = "omp-todo"
+name = "omp todo"
+version = "0.1.0"
+description = "Docks omp's todo list above its status line, in one of three layouts, instead of hiding it in the pill."
+icon = "list"
+window = "window.luau"

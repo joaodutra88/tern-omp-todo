@@ -32,7 +32,6 @@ BAD_CSS = {
     "@starting-style": r"@starting-style\b",
     "linear()": r"(?<![\w-])linear\(",
 }
-# Every rule must start inside omp's activity row or its todo, so the plugin never restyles another checklist.
 SCOPES = ("omp.hud.activity", "omp.hud.todo")
 DOCS = ["README.md", "CONTRIBUTING.md", "AGENTS.md"]
 
@@ -72,7 +71,6 @@ def check_changelog() -> None:
     version = tomllib.loads((ROOT / "plugin.toml").read_text(encoding="utf-8")).get("version", "")
     log = ROOT / "CHANGELOG.md"
     notes = log.read_text(encoding="utf-8") if log.exists() else ""
-    # CI publishes this section as the release notes, so a version bump without it would ship empty notes.
     step(f"CHANGELOG.md has a section for {version}", bool(re.search(rf"^## {re.escape(version)}\s*$", notes, re.M)))
 
 
@@ -162,7 +160,6 @@ def check_links() -> None:
             step(f"{doc} exists", False)
             continue
         text = path.read_text(encoding="utf-8")
-        # Code shows commands and examples, not links.
         text = re.sub(r"^```.*?^```", "", text, flags=re.M | re.S)
         text = re.sub(r"`[^`\n]*`", "", text)
         targets = re.findall(r"\]\(\s*<?([^)\s>]+)", text)

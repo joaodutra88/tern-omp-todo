@@ -1,0 +1,43 @@
+name: Bug report
+description: The docked todo list looks wrong, doesn't show, or the plugin failed to load.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What the docked list shows against what you expected. Attach a screenshot of the list above omp's status line.
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      description: The layout in use, from **omp todo: layout…**.
+      options:
+        - List
+        - Trail
+        - Card
+        - Minimized
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: plugin
+    attributes:
+      label: Plugin state
+      description: The `omp-todo` entry from `tern plugin list --json`.
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: Tern log
+      description: Lines containing `omp-todo` from Tern's log (`%LOCALAPPDATA%\Tern\Logs\tern.log` on Windows).
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "`tern --version`, `omp --version`, OS."
+    validations:
+      required: true

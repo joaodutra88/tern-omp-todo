@@ -2,6 +2,13 @@
 
 Every version `plugin.toml` names has a section here. When that version reaches `main`, CI publishes the section as the notes of its GitHub release.
 
+## 0.1.1
+
+- The plugin itself is unchanged. This release is about the repository around it.
+- The README opens with a banner and a logo, and the demo was recorded again: larger text, the docked list in focus, no dithering noise. README images live in `assets/readme/`.
+- New `CONTRIBUTING.md`, `AGENTS.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md`, with issue and pull request templates.
+- `scripts/check.py` checks the manifest, this changelog, the Luau syntax, the layouts, the CSS and the links in the docs. CI runs it on every pull request and publishes a GitHub release for each new version.
+
 ## 0.1.0
 
 - First release. The plugin docks omp's todo list above its status line, so you see where the agent is without opening the pill. The list pushes the conversation up and never floats over it.

@@ -1,0 +1,16 @@
+name: Idea or new layout
+description: A new layout, a change to one, or something the docked list should show.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like to see
+      description: Sketch how the docked list would look, or attach a mockup.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      description: The question it answers while the agent works.

@@ -1,0 +1,53 @@
+name: check
+
+# Pull request: check (manifest, changelog, Luau syntax, layouts, CSS scope and subset, README links).
+# Push to main: the same, then a release when plugin.toml names a version that has none yet.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  LUAU_VERSION: "0.743"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/luau
+        with:
+          version: ${{ env.LUAU_VERSION }}
+      - run: python scripts/check.py
+
+  # A version in plugin.toml without a release yet becomes one, its notes taken from CHANGELOG.md.
+  release:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the plugin.toml version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' plugin.toml)
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "v$v is already released"
+            exit 0
+          fi
+          awk -v v="$v" '/^## /{p = ($2 == v); next} p' CHANGELOG.md > notes.md
+          gh release create "v$v" --title "v$v" --notes-file notes.md --target "$GITHUB_SHA"

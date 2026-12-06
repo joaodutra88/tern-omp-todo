@@ -52,6 +52,10 @@ Both choices are saved and apply to every omp session. Another open window picks
 - List and Card take the tasks around the current one from the current phase only. At the start or end of a phase they show fewer tasks.
 - The web client runs no window entry, so it keeps omp's pill.
 
+## Contributing
+
+Bug reports and new layouts are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers running it from a checkout, the checks and the release. If an AI agent does the work, have it read [AGENTS.md](AGENTS.md) first.
+
 ## License
 
 [MIT](LICENSE)

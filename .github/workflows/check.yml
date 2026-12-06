@@ -1,7 +1,5 @@
 name: check
 
-# Pull request: check (manifest, changelog, Luau syntax, layouts, CSS scope and subset, README links).
-# Push to main: the same, then a release when plugin.toml names a version that has none yet.
 on:
   push:
     branches: [main]
@@ -31,7 +29,6 @@ jobs:
           version: ${{ env.LUAU_VERSION }}
       - run: python scripts/check.py
 
-  # A version in plugin.toml without a release yet becomes one, its notes taken from CHANGELOG.md.
   release:
     needs: check
     if: github.event_name == 'push'
